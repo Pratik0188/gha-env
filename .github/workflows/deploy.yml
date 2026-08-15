@@ -14,9 +14,9 @@ jobs:
     environment: testing
     runs-on: ubuntu-latest
     env:
-      MONGODB_CLUSTER_ADDRESS: cluster0.xxxxx.mongodb.net
-      MONGODB_USERNAME: your-username
-      MONGODB_PASSWORD: your-password
+      MONGODB_CLUSTER_ADDRESS: cluster0.15pwqcc.mongodb.net
+      MONGODB_USERNAME: ${{ secrets.MONGODB_USERNAME }}
+      MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
       PORT: 8080
     steps:
       - name: Get Code
@@ -45,4 +45,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Output information
-        run: echo "MONGODB_DB_NAME - $MONGODB_DB_NAME"
+        run: |
+          echo "MONGODB_USERNAME: ${{ env.MONGODB_USERNAME }}"
+          echo "MONGODB_DB_NAME - $MONGODB_DB_NAME"
